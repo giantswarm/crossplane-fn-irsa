@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add `composition.setRegionOnCloudFrontAndRoute53` (default `true`). Set it to `false` to leave `spec.forProvider.region` out of the CloudFront and Route53 resources, which the Upbound AWS providers v2 no longer have.
+
 ### Fixed
 
 - Keep `status.s3Keys` when the `<cluster>-sa` secret is missing (e.g. after `clusterctl move`), so `keys.json` is no longer deleted from the OIDC bucket.
