@@ -25,3 +25,8 @@ composition:
   name: irsa-composition
   kclFunctionRef: function-kcl
   autoReadyFunctionRef: function-auto-ready
+  # Set spec.forProvider.region on the CloudFront and Route53 resources.
+  # Upbound AWS providers v1 require it, v2 removed it: set to false in the
+  # same change that moves upbound-provider-aws-cloudfront and -route53 to v2.
+  # TODO: remove once no management cluster runs these providers on v1.
+  setRegionOnCloudFrontAndRoute53: true
