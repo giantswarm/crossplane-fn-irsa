@@ -66,6 +66,10 @@ spec:
           provider_cfg  = oxr?.spec?.providerConfigRef or ""
           # Whether the deployment region is in mainland China (e.g. cn-north-1, cn-northwest-1)
           is_china_region = region.startswith("cn-")
+          # Upbound AWS providers v1 require spec.forProvider.region on CloudFront
+          # and Route53 resources, v2 removed the field. Set from the chart value
+          # composition.setRegionOnCloudFrontAndRoute53 (unset means true).
+          _set_region_cloudfront_route53 = {{ if eq (toString .Values.composition.setRegionOnCloudFrontAndRoute53) "false" }}False{{ else }}True{{ end }}
 
           # ---------------------------------------------------------------------------
           # Hack only needed until all cluster are in v33, after that we can remove this
@@ -279,7 +283,8 @@ spec:
                   providerConfigRef.name = provider_cfg
                   forProvider = {
                       comment = "${composition_name} OAI for IRSA S3 bucket"
-                      region  = region
+                      if _set_region_cloudfront_route53:
+                          region = region
                   }
               }
           }
@@ -328,7 +333,8 @@ spec:
                       records        = [cert_val.recordValue]
                       type           = cert_val.recordType
                       zoneId         = existing_route53_id
-                      region         = region
+                      if _set_region_cloudfront_route53:
+                          region = region
                   }
               }
           }
@@ -345,7 +351,8 @@ spec:
                   forProvider = {
                       enabled            = True
                       defaultRootObject  = "index.html"
-                      region             = region
+                      if _set_region_cloudfront_route53:
+                          region = region
                       origin = [{
                           domainName       = "${bucket_name}.s3.${region}.amazonaws.com"
                           originId         = bucket_name
@@ -396,7 +403,8 @@ spec:
                       name           = "irsa.${domain}"
                       records        = [cloudfront_domain]
                       zoneId         = existing_route53_id
-                      region         = region
+                      if _set_region_cloudfront_route53:
+                          region = region
                   }
               }
           }

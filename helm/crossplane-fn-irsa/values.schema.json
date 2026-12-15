@@ -60,6 +60,9 @@
                 },
                 "autoReadyFunctionRef": {
                     "type": "string"
+                },
+                "setRegionOnCloudFrontAndRoute53": {
+                    "type": "boolean"
                 }
             }
         }
