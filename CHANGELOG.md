@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Default `composition.setRegionOnCloudFrontAndRoute53` to `false`, since every management cluster runs upbound-provider-aws-cloudfront and -route53 on v2. Set it to `true` only where these providers still run on v1.
+
 ## [0.5.0] - 2026-12-17
 
 ### Added
