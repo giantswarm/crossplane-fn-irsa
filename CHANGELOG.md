@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0-rc.1] - 2026-12-17
+
 ### Added
 
 - Add `composition.setRegionOnCloudFrontAndRoute53` (default `true`). Set it to `false` to leave `spec.forProvider.region` out of the CloudFront and Route53 resources, which the Upbound AWS providers v2 no longer have.
@@ -77,7 +79,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Sync workflows
 - Use proper versioning when pushing the Crossplane function image
 
-[Unreleased]: https://github.com/giantswarm/crossplane-fn-irsa/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/giantswarm/crossplane-fn-irsa/compare/v0.5.0-rc.1...HEAD
+[0.5.0-rc.1]: https://github.com/giantswarm/crossplane-fn-irsa/compare/v0.4.0...v0.5.0-rc.1
 [0.4.0]: https://github.com/giantswarm/crossplane-fn-irsa/compare/v0.4.0-rc.1...v0.4.0
 [0.4.0-rc.1]: https://github.com/giantswarm/crossplane-fn-irsa/compare/v0.3.2...v0.4.0-rc.1
 [0.3.2]: https://github.com/giantswarm/crossplane-fn-irsa/compare/v0.3.1...v0.3.2
