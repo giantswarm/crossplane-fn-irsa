@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Compose `Bucket`, `BucketOwnershipControls`, `Certificate` and `Record` at `v1beta2`, since the Upbound AWS providers v2 deprecate `v1beta1` for these kinds. `BucketOwnershipControls` takes `rule` as an object in `v1beta2`.
+
 ## [0.5.0] - 2026-12-17
 
 ### Added
