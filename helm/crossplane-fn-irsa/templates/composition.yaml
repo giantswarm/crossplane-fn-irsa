@@ -68,8 +68,8 @@ spec:
           is_china_region = region.startswith("cn-")
           # Upbound AWS providers v1 require spec.forProvider.region on CloudFront
           # and Route53 resources, v2 removed the field. Set from the chart value
-          # composition.setRegionOnCloudFrontAndRoute53 (unset means true).
-          _set_region_cloudfront_route53 = {{ if eq (toString .Values.composition.setRegionOnCloudFrontAndRoute53) "false" }}False{{ else }}True{{ end }}
+          # composition.setRegionOnCloudFrontAndRoute53 (unset means false).
+          _set_region_cloudfront_route53 = {{ if eq (toString .Values.composition.setRegionOnCloudFrontAndRoute53) "true" }}True{{ else }}False{{ end }}
 
           # ---------------------------------------------------------------------------
           # Hack only needed until all cluster are in v33, after that we can remove this
@@ -125,7 +125,7 @@ spec:
 
           # S3 Bucket
           s3_bucket = {
-              apiVersion = "s3.aws.upbound.io/v1beta1"
+              apiVersion = "s3.aws.upbound.io/v1beta2"
               kind       = "Bucket"
               metadata.name = bucket_name
               spec = {
@@ -255,7 +255,7 @@ spec:
             }
 
             s3_bucket_ownership = {
-              apiVersion = "s3.aws.upbound.io/v1beta1"
+              apiVersion = "s3.aws.upbound.io/v1beta2"
               kind       = "BucketOwnershipControls"
               metadata.name = "${composition_name}-ownership"
               spec = {
@@ -263,11 +263,7 @@ spec:
                 forProvider = {
                   bucketRef.name = bucket_name
                   region = region
-                  rule = [
-                    {
-                      objectOwnership = "ObjectWriter"
-                    }
-                  ]
+                  rule.objectOwnership = "ObjectWriter"
                 }
               }
             }
@@ -295,7 +291,7 @@ spec:
 
           # ACM Certificate (us-east-1 for CloudFront)
           _acm_certificate = {
-              apiVersion = "acm.aws.upbound.io/v1beta1"
+              apiVersion = "acm.aws.upbound.io/v1beta2"
               kind       = "Certificate"
               metadata.name = "${composition_name}-irsa-cloudfront-certificate"
               metadata.annotations = {}
@@ -321,7 +317,7 @@ spec:
               recordType  = cert_status?.atProvider?.domainValidationOptions?[0]?.resourceRecordType
           }
           validation_record = {
-              apiVersion = "route53.aws.upbound.io/v1beta1"
+              apiVersion = "route53.aws.upbound.io/v1beta2"
               kind       = "Record"
               metadata.name = "${composition_name}-validation"
               spec = {
@@ -391,7 +387,7 @@ spec:
           # Route53 record for IRSA CNAME
           cloudfront_domain = option("params")?.ocds?[cf_name]?.Resource?.status?.atProvider?.domainName
           irsa_record = {
-              apiVersion = "route53.aws.upbound.io/v1beta1"
+              apiVersion = "route53.aws.upbound.io/v1beta2"
               kind       = "Record"
               metadata.name = "${composition_name}-irsa-cname"
               spec = {
