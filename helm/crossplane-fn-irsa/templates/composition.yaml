@@ -68,8 +68,8 @@ spec:
           is_china_region = region.startswith("cn-")
           # Upbound AWS providers v1 require spec.forProvider.region on CloudFront
           # and Route53 resources, v2 removed the field. Set from the chart value
-          # composition.setRegionOnCloudFrontAndRoute53 (unset means true).
-          _set_region_cloudfront_route53 = {{ if eq (toString .Values.composition.setRegionOnCloudFrontAndRoute53) "false" }}False{{ else }}True{{ end }}
+          # composition.setRegionOnCloudFrontAndRoute53 (unset means false).
+          _set_region_cloudfront_route53 = {{ if eq (toString .Values.composition.setRegionOnCloudFrontAndRoute53) "true" }}True{{ else }}False{{ end }}
 
           # ---------------------------------------------------------------------------
           # Hack only needed until all cluster are in v33, after that we can remove this
