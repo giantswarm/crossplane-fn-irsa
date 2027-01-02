@@ -12,7 +12,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/sts v1.57.2
 	github.com/crossplane/crossplane-runtime/v2 v2.5.1
 	github.com/crossplane/function-sdk-go v0.7.1
-	github.com/giantswarm/xfnlib v0.0.0-20261219222743-ee7ac75a97b4
+	github.com/giantswarm/xfnlib v0.0.0-20270102084614-70efe44139e3
 	gopkg.in/square/go-jose.v2 v2.6.0
 	k8s.io/api v0.38.0
 	k8s.io/apimachinery v0.38.0
