@@ -83,8 +83,8 @@ github.com/fsnotify/fsnotify v1.10.1 h1:b0/UzAf9yR5rhf3RPm9gf3ehBPpf0oZKIjtpKrx5
 github.com/fsnotify/fsnotify v1.10.1/go.mod h1:TLheqan6HD6GBK6PrDWyDPBaEV8LspOxvPSjC+bVfgo=
 github.com/fxamacker/cbor/v2 v2.9.4 h1:xwjVlxEMR3S605oUlgBjKLTTeGFciYPGYCtF/35LKGo=
 github.com/fxamacker/cbor/v2 v2.9.4/go.mod h1:vM4b+DJCtHn+zz7h3FFp/hDAI9WNWCsZj23V5ytsSxQ=
-github.com/giantswarm/xfnlib v0.0.0-20261219222743-ee7ac75a97b4 h1:yVC3raSSfr7s/bG/g6uJ+mw+66bPLhEDuVa9SFRND8Y=
-github.com/giantswarm/xfnlib v0.0.0-20261219222743-ee7ac75a97b4/go.mod h1:I+1d/yVjomPJTHdHVlt2ceu1v0RK4XORmQEpb3Rt7T4=
+github.com/giantswarm/xfnlib v0.0.0-20270102084614-70efe44139e3 h1:Stkwt2M6begtX/ouCwA41ADXRp7zjm3ABLAF/OR9QhI=
+github.com/giantswarm/xfnlib v0.0.0-20270102084614-70efe44139e3/go.mod h1:I+1d/yVjomPJTHdHVlt2ceu1v0RK4XORmQEpb3Rt7T4=
 github.com/go-ini/ini v1.67.0 h1:z6ZrTEZqSWOTyH2FlglNbNgARyHG8oLW9gMELqKr06A=
 github.com/go-ini/ini v1.67.0/go.mod h1:ByCAeIL28uOIIG0E3PJtZPDL8WnHpFKFOtgjp+3Ies8=
 github.com/go-json-experiment/json v0.0.0-20250417205406-170dfdcf87d1 h1:+VexzzkMLb1tnvpuQdGT/DicIRW7MN8ozsXqBMgp0Hk=
